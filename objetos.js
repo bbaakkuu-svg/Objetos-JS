@@ -93,3 +93,30 @@ console.log(String(cuentaBancaria));
   myCar.move();
   myCar.info();
 }
+
+
+// 8. Encapsulación con una propiedad privada
+class CajaFuerte {
+  #codigo;
+
+  constructor(propietario, codigoInicial) {
+    this.propietario = propietario;
+    this.#codigo = String(codigoInicial);
+  }
+
+  verCodigo() {
+    return this.#codigo;
+  }
+
+  cambiarCodigo(nuevoCodigo) {
+    const codigo = String(nuevoCodigo);
+    if (!/^\\d{4}$/.test(codigo)) return false;
+    this.#codigo = codigo;
+    return true;
+  }
+}
+
+const miCaja = new CajaFuerte("Ana", 1234);
+console.log("Código inicial:", miCaja.verCodigo());
+console.log("Cambio realizado:", miCaja.cambiarCodigo(5678));
+console.log("Código nuevo:", miCaja.verCodigo());
