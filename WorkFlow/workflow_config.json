@@ -1,0 +1,38 @@
+{
+    "project": {
+        "name": "SabiApp",
+        "repo_name": "PROYECTO-INTERMODULAR",
+        "owner": "irenepm777",
+        "description": "Plataforma web formativa para personas mayores con simuladores seguros (sandboxes) y talleres antifraude"
+    },
+    "git_flow": {
+        "main_branch": "main",
+        "develop_branch": "dev",
+        "feature_prefix": "feature/",
+        "bugfix_prefix": "bugfix/",
+        "hotfix_prefix": "hotfix/"
+    },
+    "github_settings": {
+        "project_number": 1,
+        "labels": [
+            "bug",
+            "enhancement",
+            "documentation",
+            "ui/ux",
+            "backend",
+            "frontend",
+            "devops",
+            "critical"
+        ],
+        "auto_assign": true
+    },
+    "ai_preferences": {
+        "provider": "Gemini",
+        "documentation_style": "Professional Senior",
+        "auto_analyze_build_errors": true
+    },
+    "paths": {
+        "docs": "docs",
+        "src": "src"
+    }
+}
