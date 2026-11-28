@@ -1,122 +1,151 @@
+// 1️.-  Crear y modificar objetos
+const persona = {
+  nombre: "Ana",
+  edad: 28,
+  trabajo: "Ingeniera"
+};
+// Validar que el nombre no esté vacío antes de saludar
+if (persona.nombre && persona.nombre.trim() !== "") {
+  console.log(persona.nombre, persona.edad);
+} else {
+  console.warn("El campo 'nombre' está vacío y no se puede saludar.");
+}
 
+persona.pais = "España";
+delete persona.trabajo;
 
-// 2. Comprobar y recorrer propiedades con forEach
+console.log(persona);
+console.log(persona["edad"]);
+
+// 2️.- Comprobar y recorrer propiedades con forEach
 let tieneNombre = false;
 let tieneApellido = false;
 
-Object.keys(persona).forEach((clave) => {
+Object.keys(persona).forEach(function (clave) {
   if (clave === "nombre") tieneNombre = true;
   if (clave === "apellido") tieneApellido = true;
   console.log(clave, persona[clave]);
 });
 
-console.log("�Existe nombre?", tieneNombre);
-console.log("�Existe apellido?", tieneApellido);
+console.log("¿Existe nombre?", tieneNombre);
+console.log("¿Existe apellido?", tieneApellido);
 
-
-// 3. Referencias y clonaci�n superficial
+// 3️.- Referencias y clonación superficial
 const usuario1 = {
   nombre: "Bakunin",
   edad: 32,
-  email: "bakubaku@gmail.com",
+  email: "bakubaku@gmail.com"
 };
 
-const usuario2 = usuario1; // referencia
+// referencia (ambas variables apuntan al mismo objeto)
+const usuario2 = usuario1;
 usuario2.edad = 33;
 console.log("Usuario original tras el cambio:", usuario1);
 
-const usuarioClonado = Object.assign({}, usuario1); // clon superficial
+// clon superficial (copia nivel 1)
+const usuarioClonado = Object.assign({}, usuario1);
 usuarioClonado.email = "bakubaku@alumno.ilerna.com";
 console.log("Original:", usuario1);
 console.log("Clon:", usuarioClonado);
 
-
-// 4. Constructor y uso de this
-{
-  function Car(name, model, year) {
-    this.name = name;
-    this.model = model;
-    this.year = year;
-  }
-
-  const car = new Car("Peugeot", "Rifter", 2020);
-  console.log(car);
+// 4️.-  Constructor y uso de this
+function Car(name, model, year) {
+  this.name = name;
+  this.model = model;
+  this.year = year;
 }
+const car = new Car("Peugeot", "Rifter", 2020);
+console.log(car);
 
-
-// 5. Symbol como clave no enumerable
+// 5️.-  Symbol como clave no enumerable
 const id = Symbol("id");
 const empleado = { nombre: "Marta", [id]: 101 };
-
 for (const clave in empleado) {
-  console.log(clave, empleado[clave]);
+  console.log(clave, empleado[clave]); // solo muestra la clave enumerable
 }
 console.log("Id:", empleado[id]);
 
-
-// 6. Convertir un objeto a texto
+// 6️.-  Convertir un objeto a texto
 const cuentaBancaria = {
   saldo: 1000,
-  toString() {
-    return Saldo:  EUR;
-  },
+  toString: function () {
+    return "Saldo: " + this.saldo + " EUR";
+  }
 };
-
 console.log(String(cuentaBancaria));
 
-
-// 7. Herencia de clases
-{
-  class Vehicle {
-    constructor(name) {
-      this.name = name;
-    }
-    move() {
-      console.log(${this.name} se est� moviendo);
-    }
+// 7️.-  Herencia de clases
+class Vehicle {
+  constructor(name) {
+    this.name = name;
   }
-
-  class Car extends Vehicle {
-    constructor(name, model) {
-      super(name);
-      this.model = model;
-    }
-    move() {
-      console.log(${this.name} is Rolling out!);
-    }
-    info() {
-      console.log(this.name, this.model);
-    }
+  move() {
+    console.log(this.name + " se está moviendo");
   }
-
-  const myCar = new Car("Toyota", "BZ4X");
-  myCar.move();
-  myCar.info();
 }
 
+class CarExt extends Vehicle {
+  constructor(name, model) {
+    super(name);
+    this.model = model;
+  }
+  move() {
+    console.log(this.name + " está arrancando!");
+  }
+  info() {
+    console.log("El coche " + this.name + " es del modelo " + this.model);
+  }
+}
 
-// 8. Encapsulaci�n con una propiedad privada
+const myCar = new CarExt("Toyota", "BZ4X");
+myCar.move();
+myCar.info();
+
+// 8️.-  Encapsulación con una propiedad privada
 class CajaFuerte {
   #codigo;
-
   constructor(propietario, codigoInicial) {
     this.propietario = propietario;
     this.#codigo = String(codigoInicial);
   }
-
   verCodigo() {
     return this.#codigo;
   }
-
+  // solo acepta códigos de 4 dígitos
   cambiarCodigo(nuevoCodigo) {
     const codigo = String(nuevoCodigo);
-    if (!/^\\d{4}$/.test(codigo)) return false;
+    if (!/^\d{4}$/.test(codigo)) return false;
     this.#codigo = codigo;
     return true;
   }
 }
 
 const miCaja = new CajaFuerte("Ana", 1234);
-console.log("C�digo inicial:", miCaja.verCodigo());
+console.log("Código inicial:", miCaja.verCodigo());
 console.log("Cambio realizado:", miCaja.cambiarCodigo(5678));
-console.log("C�digo nuevo:", miCaja.verCodigo());
+console.log("Código nuevo:", miCaja.verCodigo());
+
+// 9️⃣  Comunicación entre ventana principal e hija mediante postMessage
+// Listener en la ventana principal para recibir mensajes de la ventana hija
+window.addEventListener('message', function (e) {
+  console.log('Mensaje recibido desde la ventana hija:', e.data);
+});
+
+// Función para abrir una ventana hija con un botón que envía mensaje al padre
+function abrirVentanaHija() {
+  const html = `<!DOCTYPE html><html><head><title>Ventana hija</title></head><body>` +
+    `<button id="btnEnviar">Enviar mensaje al padre</button>` +
+    `<script>` +
+    `document.getElementById('btnEnviar').addEventListener('click', function () {` +
+    `  window.opener.postMessage('¡Hola desde la ventana hija!', '*');` +
+    `});` +
+    `</script>` +
+    `</body></html>`;
+  const child = window.open('', 'ventanaHija', 'width=400,height=200');
+  child.document.open();
+  child.document.write(html);
+  child.document.close();
+}
+
+// Abrir la ventana hija (para demo, se ejecuta al cargar este script)
+abrirVentanaHija();
