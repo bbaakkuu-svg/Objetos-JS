@@ -29,3 +29,16 @@ const usuarioClonado = Object.assign({}, usuario1); // clon superficial
 usuarioClonado.email = "bakubaku@alumno.ilerna.com";
 console.log("Original:", usuario1);
 console.log("Clon:", usuarioClonado);
+
+
+// 4. Constructor y uso de this
+{
+  function Car(name, model, year) {
+    this.name = name;
+    this.model = model;
+    this.year = year;
+  }
+
+  const car = new Car("Peugeot", "Rifter", 2020);
+  console.log(car);
+}
