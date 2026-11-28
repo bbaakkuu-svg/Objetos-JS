@@ -42,3 +42,13 @@ console.log("Clon:", usuarioClonado);
   const car = new Car("Peugeot", "Rifter", 2020);
   console.log(car);
 }
+
+
+// 5. Symbol como clave no enumerable
+const id = Symbol("id");
+const empleado = { nombre: "Marta", [id]: 101 };
+
+for (const clave in empleado) {
+  console.log(clave, empleado[clave]);
+}
+console.log("Id:", empleado[id]);
