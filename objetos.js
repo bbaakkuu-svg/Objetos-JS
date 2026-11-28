@@ -52,3 +52,14 @@ for (const clave in empleado) {
   console.log(clave, empleado[clave]);
 }
 console.log("Id:", empleado[id]);
+
+
+// 6. Convertir un objeto a texto
+const cuentaBancaria = {
+  saldo: 1000,
+  toString() {
+    return Saldo:  EUR;
+  },
+};
+
+console.log(String(cuentaBancaria));
