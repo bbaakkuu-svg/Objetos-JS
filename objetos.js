@@ -63,3 +63,33 @@ const cuentaBancaria = {
 };
 
 console.log(String(cuentaBancaria));
+
+
+// 7. Herencia de clases
+{
+  class Vehicle {
+    constructor(name) {
+      this.name = name;
+    }
+    move() {
+      console.log(${this.name} se está moviendo);
+    }
+  }
+
+  class Car extends Vehicle {
+    constructor(name, model) {
+      super(name);
+      this.model = model;
+    }
+    move() {
+      console.log(${this.name} is Rolling out!);
+    }
+    info() {
+      console.log(this.name, this.model);
+    }
+  }
+
+  const myCar = new Car("Toyota", "BZ4X");
+  myCar.move();
+  myCar.info();
+}
