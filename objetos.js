@@ -12,3 +12,20 @@ Object.keys(persona).forEach((clave) => {
 
 console.log("¿Existe nombre?", tieneNombre);
 console.log("¿Existe apellido?", tieneApellido);
+
+
+// 3. Referencias y clonación superficial
+const usuario1 = {
+  nombre: "Bakunin",
+  edad: 32,
+  email: "bakubaku@gmail.com",
+};
+
+const usuario2 = usuario1; // referencia
+usuario2.edad = 33;
+console.log("Usuario original tras el cambio:", usuario1);
+
+const usuarioClonado = Object.assign({}, usuario1); // clon superficial
+usuarioClonado.email = "bakubaku@alumno.ilerna.com";
+console.log("Original:", usuario1);
+console.log("Clon:", usuarioClonado);
